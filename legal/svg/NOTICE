@@ -1,0 +1,70 @@
+jux-svg
+Copyright 2026 XTREME SOFTWARE SOLUTIONS
+
+jux-svg is an SVG parser and renderer written in Java. Its document layer was written against LunaSVG,
+and the notices below MUST be retained in all source and binary distributions, regardless of the license
+under which jux-svg itself is distributed, and regardless of what is charged for it.
+
+This file covers exactly what the jux-svg artifact contains. Fonts and images are handled by jux-freetype
+and jux-imgcodecs, which are separate artifacts and carry their own notices.
+
+No line of C or C++ is distributed, compiled, linked or executed.
+
+--------------------------------------------------------------------------------
+Inventory: every non-code file in the shipped artifact
+--------------------------------------------------------------------------------
+  META-INF/NOTICE                  this file
+  META-INF/LICENSE-UNICODE.txt     the Unicode License v3, verbatim
+  META-INF/LICENSE.md              the jux-pdf licence
+  META-INF/LICENSE-PERSONAL.md     the jux-pdf Personal Licence
+
+Nothing else ships: no font, no sample document, no test fixture.
+
+================================================================================
+LunaSVG
+================================================================================
+Copyright (c) 2020-2026 Samuel Ugochukwu <sammycageagle@gmail.com>
+
+MIT License (upstream: https://github.com/sammycage/lunasvg, pinned at
+cf3594d5232e075fb344365191f0ecadd1519e1e).
+
+LunaSVG is the reference for the document layer: XML, CSS, the element tree, geometry resolution,
+clipping, masking, patterns, markers and text layout. Files translated from it carry LunaSVG's copyright
+line in their header and name the upstream file in their class documentation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================================================================================
+PlutoVG
+================================================================================
+Copyright (c) 2020-2026 Samuel Ugochukwu <sammycageagle@gmail.com>
+
+MIT License, the same text as LunaSVG's above (upstream: https://github.com/sammycage/plutovg).
+
+The path geometry in com.xss.it.svg.geom follows plutovg-path.c. The rasterizer is not PlutoVG's: it is
+our own implementation of the cell/scanline method, written with FreeType's ftgrays.c and AGG's
+scanline rasterizer as references.
+
+================================================================================
+Unicode Character Database
+================================================================================
+The bidi-class table in com.xss.it.svg.text.UnicodeTables is generated from the Unicode Character
+Database (extracted/DerivedBidiClass.txt), so it derives from Unicode data and carries its license:
+
+Copyright © 1991-2026 Unicode, Inc.
+
+Licensed under the Unicode License v3. Full text: META-INF/LICENSE-UNICODE.txt
+(upstream: https://www.unicode.org/license.txt)

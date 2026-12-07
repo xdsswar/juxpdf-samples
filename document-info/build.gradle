@@ -1,0 +1,3 @@
+application {
+    mainClass = 'xss.it.samples.documentinfo.DocumentInfo'
+}

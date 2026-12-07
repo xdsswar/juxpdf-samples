@@ -1,0 +1,8 @@
+application {
+    mainClass = 'xss.it.samples.scripts.FormScripts'
+}
+
+dependencies {
+    // The script engine is a separate jar. Without it enableScripting() throws.
+    implementation libs.juxpdf.js
+}

@@ -1,0 +1,45 @@
+rootProject.name = 'juxpdf-samples'
+
+dependencyResolutionManagement {
+    // Samples declare dependencies, never repositories. Everything comes from the two below.
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+
+    repositories {
+        // jux-pdf is published on xssit.com. The free edition and its companion jars
+        // resolve from here without a token.
+        maven {
+            name = 'xssit'
+            url = 'https://xssit.com/maven'
+            content {
+                includeGroup 'it.xss'
+            }
+        }
+        // JavaFX, for the viewer sample.
+        mavenCentral()
+    }
+}
+
+// One folder per sample. Each one is a small application with its own main class.
+include 'edition-check'
+include 'document-info'
+include 'fonts'
+include 'render-pages'
+include 'parallel-rendering'
+include 'extract-text'
+include 'search-text'
+include 'extract-tables'
+include 'tagged-structure'
+include 'content-objects'
+include 'annotations'
+include 'links-and-bookmarks'
+include 'attachments'
+include 'layers'
+include 'fill-form'
+include 'form-scripts'
+include 'page-operations'
+include 'save-options'
+include 'encrypted-documents'
+include 'signatures'
+include 'standards-check'
+include 'swing-viewer'
+include 'javafx-viewer'

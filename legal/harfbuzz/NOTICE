@@ -1,0 +1,87 @@
+jux-harfbuzz
+Copyright 2026 XTREME SOFTWARE SOLUTIONS
+
+This product is a derivative work: a hand-written Java port of HarfBuzz, the OpenType text shaping
+engine. Under the upstream licenses, the notices below MUST be retained in all source and binary
+distributions, regardless of the license under which jux-harfbuzz itself is distributed, and regardless
+of what is charged for it.
+
+This file covers exactly what the jux-harfbuzz artifact contains.
+
+No line of C or C++ is distributed, compiled, linked or executed. Every component below was rewritten
+in Java by hand, against the pinned upstream tree named in each section.
+
+--------------------------------------------------------------------------------
+Inventory: every non-code file in the shipped artifact
+--------------------------------------------------------------------------------
+  META-INF/NOTICE                  this file
+  META-INF/COPYING-harfbuzz.txt    HarfBuzz's COPYING, verbatim
+  META-INF/LICENSE-UNICODE.txt     the Unicode License v3, verbatim
+  META-INF/LICENSE.md              the jux-pdf licence
+  META-INF/LICENSE-PERSONAL.md     the jux-pdf Personal Licence
+
+Nothing else ships: no font, no sample text, no test fixture.
+
+================================================================================
+HarfBuzz
+================================================================================
+HarfBuzz is licensed under the so-called "Old MIT" license.
+
+Copyright © 2010-2022  Google, Inc.
+Copyright © 2015-2020  Ebrahim Byagowi
+Copyright © 2019,2020  Facebook, Inc.
+Copyright © 2012,2015  Mozilla Foundation
+Copyright © 2011  Codethink Limited
+Copyright © 2008,2010  Nokia Corporation and/or its subsidiary(-ies)
+Copyright © 2009  Keith Stribley
+Copyright © 2011  Martin Hosken and SIL International
+Copyright © 2007  Chris Wilson
+Copyright © 2005,2006,2020,2021,2022,2023  Behdad Esfahbod
+Copyright © 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.
+Copyright © 1998-2005  David Turner and Werner Lemberg
+Copyright © 2016  Igalia S.L.
+Copyright © 2022  Matthias Clasen
+Copyright © 2018,2021  Khaled Hosny
+Copyright © 2018,2019,2020  Adobe, Inc
+Copyright © 2013-2015  Alexei Podtelezhnikov
+
+For full copyright notices consult the individual files in the package. Each ported Java file carries
+the copyright lines of the upstream files it derives from, followed by the two paragraphs below.
+
+Permission is hereby granted, without written agreement and without
+license or royalty fees, to use, copy, modify, and distribute this
+software and its documentation for any purpose, provided that the
+above copyright notice and the following two paragraphs appear in
+all copies of this software.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR
+DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN
+IF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
+
+THE COPYRIGHT HOLDER SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING,
+BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
+ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
+PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+
+Full text: META-INF/COPYING-harfbuzz.txt  (ref/harfbuzz/COPYING; upstream:
+https://github.com/harfbuzz/harfbuzz)
+
+Ported against commit 511df88b82e697cd2a0f1f0635787aa0b18bddbb (HarfBuzz 14.2.1+22), the revision
+pdfium's DEPS pins.
+
+Covers com.xss.it.pdf.thirdparty.harfbuzz.**.
+
+================================================================================
+Unicode Character Database
+================================================================================
+HarfBuzz's character-property, Universal Shaping Engine, Indic, Arabic-joining and emoji tables are
+generated from the Unicode Character Database (Unicode 17.0.0). The Java tables here are generated from
+HarfBuzz's generated tables, so they derive from Unicode data and carry its license:
+
+Copyright © 1991-2026 Unicode, Inc.
+
+Licensed under the Unicode License v3. Full text: META-INF/LICENSE-UNICODE.txt
+(upstream: https://www.unicode.org/license.txt)

@@ -1,0 +1,28 @@
+// JavaFX is published as one jar per platform. Pick the one for the machine running the build.
+def os = System.getProperty('os.name').toLowerCase()
+def aarch64 = System.getProperty('os.arch') == 'aarch64'
+def platform = os.contains('win') ? 'win'
+        : os.contains('mac') ? (aarch64 ? 'mac-aarch64' : 'mac')
+        : (aarch64 ? 'linux-aarch64' : 'linux')
+
+application {
+    // This sample is a module, so it runs on the module path, next to xss.it.pdf and javafx.controls.
+    mainModule = 'xss.it.samples.javafx'
+    mainClass = 'xss.it.samples.javafx.JavaFxViewer'
+
+    // Newer JDKs warn about things JavaFX 21 does internally. These flags only quiet the warnings.
+    def jvmArgs = []
+    if (JavaVersion.current() >= JavaVersion.VERSION_22) {
+        jvmArgs << '--enable-native-access=javafx.graphics'
+    }
+    if (JavaVersion.current() >= JavaVersion.VERSION_23) {
+        jvmArgs << '--sun-misc-unsafe-memory-access=allow'
+    }
+    applicationDefaultJvmArgs = jvmArgs
+}
+
+dependencies {
+    implementation(variantOf(libs.javafx.base) { classifier(platform) })
+    implementation(variantOf(libs.javafx.graphics) { classifier(platform) })
+    implementation(variantOf(libs.javafx.controls) { classifier(platform) })
+}

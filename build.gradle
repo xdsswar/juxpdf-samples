@@ -1,0 +1,43 @@
+/*
+ * Settings every sample shares. A sample's own build.gradle only names its main class
+ * and adds anything extra it needs, so the interesting part of each folder is the Java code.
+ */
+def juxpdf = libs.juxpdf.free
+
+subprojects {
+    apply plugin: 'application'
+    apply plugin: 'idea'
+    apply plugin: 'eclipse'
+
+    // jux-pdf publishes a javadoc jar next to each library jar. Fetch them, so the IDE
+    // shows the API documentation on hover and in completion.
+    idea {
+        module {
+            downloadJavadoc = true
+        }
+    }
+    eclipse {
+        classpath {
+            downloadJavadoc = true
+        }
+    }
+
+    group = 'xss.it.samples'
+    version = '1.0.0'
+
+    // jux-pdf runs on Java 17 and later, so the samples are compiled for 17 too.
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = 'UTF-8'
+    }
+
+    dependencies {
+        implementation juxpdf
+    }
+
+    // Run every sample from the repository root, so "files/report.pdf" and "out/"
+    // mean the same thing no matter which sample is running.
+    tasks.named('run') {
+        workingDir = rootDir
+    }
+}
